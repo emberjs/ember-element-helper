@@ -5,6 +5,7 @@ const {
 
 module.exports = {
   plugins: [
+    'ember-element-helper/babel-plugin',
     [
       'babel-plugin-ember-template-compilation',
       {

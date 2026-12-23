@@ -19,6 +19,7 @@
       "default": "./dist/index.js"
     },
     "./addon-main.js": "./addon-main.cjs",
+    "./babel-plugin": "./babel-plugin.cjs",
     "./template-transform": "./template-transform.cjs",
     "./*.css": "./dist/*.css",
     "./*": {
@@ -29,8 +30,10 @@
   "files": [
     "CHANGELOG.md",
     "addon-main.cjs",
+    "babel-plugin.cjs",
     "declarations",
     "dist",
+    "module-specifier.cjs",
     "src",
     "template-transform.cjs"
   ],

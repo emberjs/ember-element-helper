@@ -80,35 +80,43 @@ import { element } from 'ember-element-helper';
 </template>
 ```
 
-### Using the `element` keyword before ember-source 7.1
+### Using Ember's own `element` before ember-source 7.1
 
 From ember-source 7.1, `element` is a keyword in strict mode templates (`gjs`,
-`gts`), and needs no import. To use the keyword, or an addon that uses it, with
-an older version, add the template transform from this addon to
-`babel-plugin-ember-template-compilation`:
+`gts`), and needs no import. `@ember/helper` also exports it. To use either
+one, or an addon that does, with an older version, add the Babel plugin and the
+template transform from this addon:
 
 ```js
 // babel.config.mjs
 export default {
   plugins: [
+    // import { element } from '@ember/helper';
+    'ember-element-helper/babel-plugin',
     [
       'babel-plugin-ember-template-compilation',
-      { transforms: ['ember-element-helper/template-transform' /* ... */] },
+      {
+        transforms: [
+          // (element "h1"), without an import
+          'ember-element-helper/template-transform',
+          // ...
+        ],
+      },
     ],
     // ...
   ],
 };
 ```
 
-Remove the transform when your app is on ember-source 7.1 or newer.
+Remove both when your app is on ember-source 7.1 or newer.
 
 The transform only changes `element` where it has arguments, such as
-`(element "h1")`. It does not support passing the helper itself as a value, such
-as `@helper={{element}}`.
+`(element "h1")`. To pass the helper itself as a value, such as
+`@helper={{element}}`, import it.
 
 `ember-auto-import` does not run your app's Babel config on addons. In an app
 that does not build with Vite, add a webpack rule for each addon that uses the
-keyword:
+keyword or the import:
 
 ```js
 // ember-cli-build.js
@@ -126,6 +134,7 @@ const app = new EmberApp(defaults, {
                 configFile: false,
                 babelrc: false,
                 plugins: [
+                  'ember-element-helper/babel-plugin',
                   [
                     require.resolve('babel-plugin-ember-template-compilation'),
                     {
