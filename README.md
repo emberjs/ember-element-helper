@@ -83,9 +83,8 @@ import { element } from 'ember-element-helper';
 ### Using Ember's own `element` before ember-source 7.1
 
 From ember-source 7.1, `element` is a keyword in strict mode templates (`gjs`,
-`gts`), and needs no import. `@ember/helper` also exports it. To use either
-one, or an addon that does, with an older version, add the Babel plugin and the
-template transform from this addon:
+`gts`), so needs no import. Also `@ember/helper` exports it. For older versions 
+of ember, add the Babel plugin and the template transform from this addon:
 
 ```js
 // babel.config.mjs
@@ -108,8 +107,9 @@ export default {
 };
 ```
 
-Only apps add these. They also change the addons that the app builds, so an
-addon does not need them, or a dependency on `ember-element-helper`.
+Only use these in an app. They will also run for addons that the app depends 
+on, so addons can choose not to use `ember-element-helper` and still work with
+older versions of Ember.
 
 Remove both when your app is on ember-source 7.1 or newer.
 
