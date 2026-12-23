@@ -19,7 +19,7 @@
       "default": "./dist/index.js"
     },
     "./addon-main.js": "./addon-main.cjs",
-    "./babel-plugin": "./babel-plugin.cjs",
+    "./template-transform": "./template-transform.cjs",
     "./*.css": "./dist/*.css",
     "./*": {
       "types": "./declarations/*.d.ts",
@@ -29,10 +29,10 @@
   "files": [
     "CHANGELOG.md",
     "addon-main.cjs",
-    "babel-plugin.cjs",
     "declarations",
     "dist",
-    "src"
+    "src",
+    "template-transform.cjs"
   ],
   "scripts": {
     "build": "rollup --config",

@@ -5,11 +5,13 @@ const {
 
 module.exports = {
   plugins: [
-    require.resolve('ember-element-helper/babel-plugin'),
     [
       'babel-plugin-ember-template-compilation',
       {
-        transforms: [...templateCompatSupport()],
+        transforms: [
+          'ember-element-helper/template-transform',
+          ...templateCompatSupport(),
+        ],
       },
     ],
     [

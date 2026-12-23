@@ -84,23 +84,29 @@ import { element } from 'ember-element-helper';
 
 From ember-source 7.1, `element` is a keyword in strict mode templates (`gjs`,
 `gts`), and needs no import. To use the keyword, or an addon that uses it, with
-an older version, add the Babel plugin from this addon. Put it before
+an older version, add the template transform from this addon to
 `babel-plugin-ember-template-compilation`:
 
 ```js
 // babel.config.mjs
 export default {
   plugins: [
-    'ember-element-helper/babel-plugin',
-    ['babel-plugin-ember-template-compilation', { /* ... */ }],
+    [
+      'babel-plugin-ember-template-compilation',
+      { transforms: ['ember-element-helper/template-transform' /* ... */] },
+    ],
     // ...
   ],
 };
 ```
 
-Remove the plugin when your app is on ember-source 7.1 or newer.
+Remove the transform when your app is on ember-source 7.1 or newer.
 
-`ember-auto-import` does not run your app's Babel plugins on addons. In an app
+The transform only changes `element` where it has arguments, such as
+`(element "h1")`. It does not support passing the helper itself as a value, such
+as `@helper={{element}}`.
+
+`ember-auto-import` does not run your app's Babel config on addons. In an app
 that does not build with Vite, add a webpack rule for each addon that uses the
 keyword:
 
@@ -119,7 +125,15 @@ const app = new EmberApp(defaults, {
               options: {
                 configFile: false,
                 babelrc: false,
-                plugins: [require.resolve('ember-element-helper/babel-plugin')],
+                plugins: [
+                  [
+                    require.resolve('babel-plugin-ember-template-compilation'),
+                    {
+                      targetFormat: 'hbs',
+                      transforms: ['ember-element-helper/template-transform'],
+                    },
+                  ],
+                ],
               },
             },
           },
