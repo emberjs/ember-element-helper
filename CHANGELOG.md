@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-23)
+
+* ember-element-helper 1.1.0 (minor)
+
+#### :rocket: Enhancement
+* `ember-element-helper`
+  * [#132](https://github.com/emberjs/ember-element-helper/pull/132) Polyfill Ember's own element helper before Ember 7.1 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
 ## Release (2026-11-16)
 
 * ember-element-helper 1.0.0 (major)
