@@ -19,6 +19,7 @@
       "default": "./dist/index.js"
     },
     "./addon-main.js": "./addon-main.cjs",
+    "./babel-plugin": "./babel-plugin.cjs",
     "./*.css": "./dist/*.css",
     "./*": {
       "types": "./declarations/*.d.ts",
@@ -28,6 +29,7 @@
   "files": [
     "CHANGELOG.md",
     "addon-main.cjs",
+    "babel-plugin.cjs",
     "declarations",
     "dist",
     "src"
