@@ -108,6 +108,9 @@ export default {
 };
 ```
 
+Only apps add these. They also change the addons that the app builds, so an
+addon does not need them, or a dependency on `ember-element-helper`.
+
 Remove both when your app is on ember-source 7.1 or newer.
 
 The transform only changes `element` where it has arguments, such as
@@ -116,7 +119,8 @@ The transform only changes `element` where it has arguments, such as
 
 `ember-auto-import` does not run your app's Babel config on addons. In an app
 that does not build with Vite, add a webpack rule for each addon that uses the
-keyword or the import:
+keyword or the import. In that app's own code, import `element` from
+`ember-element-helper`:
 
 ```js
 // ember-cli-build.js

@@ -1,7 +1,5 @@
 'use strict';
 
-const moduleSpecifier = require('./module-specifier.cjs');
-
 /**
  * Ember 7.1 made `element` a keyword in strict mode templates, so it needs no
  * import. This transform does the same for older versions, with this addon's
@@ -16,8 +14,10 @@ module.exports = function elementKeyword(env) {
     if (node.path.original !== 'element' || node.params.length === 0) return;
     if (env.locals?.includes('element') || isBlockParam(path)) return;
 
+    // This also runs on built addons. Embroider does not let an addon import
+    // a package that it does not depend on, so this needs the full path.
     const name = env.meta.jsutils.bindImport(
-      moduleSpecifier(env.filename),
+      require.resolve('./dist/index.js'),
       'element',
       path,
       { nameHint: 'element' },

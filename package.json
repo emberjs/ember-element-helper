@@ -33,7 +33,6 @@
     "babel-plugin.cjs",
     "declarations",
     "dist",
-    "module-specifier.cjs",
     "src",
     "template-transform.cjs"
   ],
