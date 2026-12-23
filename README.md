@@ -80,6 +80,83 @@ import { element } from 'ember-element-helper';
 </template>
 ```
 
+### Using Ember's own `element` before ember-source 7.1
+
+From ember-source 7.1, `element` is a keyword in strict mode templates (`gjs`,
+`gts`), so needs no import. Also `@ember/helper` exports it. For older versions 
+of ember, add the Babel plugin and the template transform from this addon:
+
+```js
+// babel.config.mjs
+export default {
+  plugins: [
+    // import { element } from '@ember/helper';
+    'ember-element-helper/babel-plugin',
+    [
+      'babel-plugin-ember-template-compilation',
+      {
+        transforms: [
+          // (element "h1"), without an import
+          'ember-element-helper/template-transform',
+          // ...
+        ],
+      },
+    ],
+    // ...
+  ],
+};
+```
+
+Only use these in an app. They will also run for addons that the app depends 
+on, so addons can choose not to use `ember-element-helper` and still work with
+older versions of Ember.
+
+Remove both when your app is on ember-source 7.1 or newer.
+
+The transform only changes `element` where it has arguments, such as
+`(element "h1")`. To pass the helper itself as a value, such as
+`@helper={{element}}`, import it.
+
+`ember-auto-import` does not run your app's Babel config on addons. In an app
+that does not build with Vite, add a webpack rule for each addon that uses the
+keyword or the import. In that app's own code, import `element` from
+`ember-element-helper`:
+
+```js
+// ember-cli-build.js
+const app = new EmberApp(defaults, {
+  autoImport: {
+    webpack: {
+      module: {
+        rules: [
+          {
+            test: /node_modules[\\/]the-addon[\\/]dist[\\/].*\.js$/,
+            enforce: 'pre',
+            use: {
+              loader: 'babel-loader-8',
+              options: {
+                configFile: false,
+                babelrc: false,
+                plugins: [
+                  'ember-element-helper/babel-plugin',
+                  [
+                    require.resolve('babel-plugin-ember-template-compilation'),
+                    {
+                      targetFormat: 'hbs',
+                      transforms: ['ember-element-helper/template-transform'],
+                    },
+                  ],
+                ],
+              },
+            },
+          },
+        ],
+      },
+    },
+  },
+});
+```
+
 ### Glint Usage in Classic Mode
 
 In order to use a typed `(element)` helper in classic mode, you need to import
