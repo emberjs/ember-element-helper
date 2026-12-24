@@ -9,7 +9,9 @@ including the proposed amendments in
 [RFC PR #620](https://github.com/emberjs/rfcs/pull/620).
 
 From ember-source 7.1, this addon re-exports the `element` helper from
-`@ember/helper`. Production builds leave out the classic implementation.
+`@ember/helper`. The classic implementation is not part of your build. This
+needs `@embroider/macros` 1.19 or newer in your app. With an older version, the
+build fails.
 
 ## Compatibility
 

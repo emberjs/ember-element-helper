@@ -1,6 +1,8 @@
-import * as emberHelper from '@ember/helper';
-
-import ClassicElementHelper from '../classic-element.ts';
+import {
+  appEmberSatisfies,
+  importSync,
+  macroCondition,
+} from '@embroider/macros';
 
 import type { ComponentLike } from '@glint/template';
 
@@ -25,11 +27,7 @@ type ElementHelper = <T extends string>(
   ...positional: Positional<T>
 ) => ElementSignature<T>['Return'];
 
-// `@ember/helper` exports `element` from ember-source 7.1.
-//
-// - `in` lets bundlers see which side is dead, and drop the classic helper.
-// - `Reflect.get` hides the missing export on older versions. For a plain
-//   `emberHelper.element`, Vite logs a warning in every build.
-export default ('element' in emberHelper
-  ? Reflect.get(emberHelper, 'element')
-  : ClassicElementHelper) as ElementHelper;
+export default (macroCondition(appEmberSatisfies('>=7.1.0'))
+  ? (importSync('@ember/helper') as { element: unknown }).element
+  : (importSync('../classic-element.js') as { default: unknown })
+      .default) as ElementHelper;
