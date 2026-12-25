@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-25)
+
+* ember-element-helper 1.1.1 (patch)
+
+#### :bug: Bug Fix
+* `ember-element-helper`
+  * [#134](https://github.com/emberjs/ember-element-helper/pull/134) Remove the `@embroider/macros` dependency ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
 ## Release (2026-12-23)
 
 * ember-element-helper 1.1.0 (minor)

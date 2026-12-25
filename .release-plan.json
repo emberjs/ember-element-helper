@@ -1,18 +1,18 @@
 {
   "solution": {
     "ember-element-helper": {
-      "impact": "minor",
-      "oldVersion": "1.0.0",
-      "newVersion": "1.1.0",
+      "impact": "patch",
+      "oldVersion": "1.1.0",
+      "newVersion": "1.1.1",
       "tagName": "latest",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-23)\n\n* ember-element-helper 1.1.0 (minor)\n\n#### :rocket: Enhancement\n* `ember-element-helper`\n  * [#132](https://github.com/emberjs/ember-element-helper/pull/132) Polyfill Ember's own element helper before Ember 7.1 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
+  "description": "## Release (2026-12-25)\n\n* ember-element-helper 1.1.1 (patch)\n\n#### :bug: Bug Fix\n* `ember-element-helper`\n  * [#134](https://github.com/emberjs/ember-element-helper/pull/134) Remove the `@embroider/macros` dependency ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
 }
